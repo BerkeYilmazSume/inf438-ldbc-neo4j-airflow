@@ -21,7 +21,7 @@ def executer(sf: str, methode: str, run_id: str, sorties: dict) -> dict:
         "details": sorties,
     }
     base = d["rapports"] / f"rapport_{cfg.etiquette(sf)}_{methode}_{horodatage}"
-    cfg.ecrire_json(base.with_suffix(".json"), rapport)
+    cfg.ecrire_json(base.with_name(base.name + ".json"), rapport)
 
     dec = (sorties.get("validate") or {}).get("decouverte", {})
     chk = sorties.get("check") or {}
@@ -48,7 +48,7 @@ def executer(sf: str, methode: str, run_id: str, sorties: dict) -> dict:
         *[f"- Neo4j {k} : {v}" for k, v in chk.get("controles_neo4j", {}).items()],
         *[f"- PostgreSQL {k} : {v}" for k, v in chk.get("controles_postgres", {}).items()],
     ]
-    base.with_suffix(".md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    base.with_name(base.name + ".md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
     # Une ligne par tâche dans le fichier cumulatif des temps de chargement
     cumul = cfg.RESULTATS_DIR / "temps_chargement.csv"
@@ -62,4 +62,4 @@ def executer(sf: str, methode: str, run_id: str, sorties: dict) -> dict:
         for k, v in (sorties.get("load") or {}).items():
             if k.endswith("_ms"):
                 w.writerow([horodatage, run_id, sf, methode, f"load.{k[:-3]}", v])
-    return {"rapport": str(base.with_suffix(".md"))}
+    return {"rapport": str(base.with_name(base.name + ".md"))}
