@@ -18,9 +18,10 @@ NEO4J_CONTAINER = os.environ.get("NEO4J_CONTAINER", "inf438-neo4j")
 
 PG_CONTAINER = os.environ.get("PG_CONTAINER", "inf438-postgres-ldbc")
 
+# Dépôt SURF (InvenioRDM depuis 2026) : <base>/<nom de l'archive>/content
 LDBC_BASE_URL = os.environ.get(
     "LDBC_BASE_URL",
-    "https://repository.surfsara.nl/datasets/cwi/ldbc-snb-interactive-v1-datagen-v100/files",
+    "https://repository.surf.nl/api/records/emrpz-a2x43/files",
 )
 
 FACTEURS = ["test", "0.1", "1", "3"]

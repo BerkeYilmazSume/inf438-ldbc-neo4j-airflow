@@ -108,10 +108,10 @@ Les données sont les CSV pré-générés du **LDBC SNB Interactive v1** (Datage
 | 3 | `social_network-sf3-CsvComposite-LongDateFormatter.tar.zst` | 3,68 Go |
 
 La tâche `extract` télécharge l'archive depuis `LDBC_BASE_URL` (dépôt SURF / CWI) si elle n'est pas déjà dans
-`data/raw/`. **Le dépôt SURF stocke certains fichiers sur bande** : si le téléchargement échoue ou renvoie une
-page HTML, téléchargez l'archive à la main depuis
-[la page SURF du jeu de données](https://repository.surfsara.nl/datasets/cwi/ldbc-snb-interactive-v1-datagen-v100)
-(liens directs : [page LDBC](https://ldbcouncil.org/data-sets-surf-repository/snb-interactive-v1-datagen-v100)),
+`data/raw/`. **Le dépôt SURF stocke certains fichiers sur bande** : le premier appel répond alors `202` et lance la
+récupération (quelques heures) ; la tâche échoue avec un message explicite, relancez-la plus tard. Sinon, téléchargez l'archive à la main depuis
+[la page SURF du jeu de données](https://repository.surf.nl/records/emrpz-a2x43)
+(liens directs : [page LDBC](https://ldbcouncil.org/data-sets-surf-repository/)),
 puis déposez-la, sans la renommer, dans `data/raw/`. La tâche la réutilise alors (pas de nouveau téléchargement).
 
 Format : séparateur `|`, une ligne d'en-tête, dates en millisecondes depuis 1970 (UTC), listes (langues,

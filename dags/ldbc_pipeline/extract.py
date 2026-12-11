@@ -16,15 +16,23 @@ log = logging.getLogger(__name__)
 def _telecharger(url: str, cible: Path) -> None:
     part = cible.with_suffix(cible.suffix + ".part")
     log.info("Téléchargement de %s", url)
-    with urllib.request.urlopen(url, timeout=120) as rep, open(part, "wb") as f:
+    with urllib.request.urlopen(url, timeout=120) as rep:
         type_contenu = rep.headers.get("Content-Type", "")
+        if rep.status == 202 or "json" in type_contenu:
+            # Fichier sur bande : le dépôt lance la récupération et répond 202 + JSON
+            raise RuntimeError(
+                f"{url} : archive en cours de récupération depuis la bande par le dépôt SURF "
+                f"({rep.read(500).decode('utf-8', 'replace')}). Relancez la tâche dans quelques heures, "
+                f"ou téléchargez l'archive à la main (voir README) et placez-la dans data/raw/{cible.name}."
+            )
         if "html" in type_contenu:
             raise RuntimeError(
                 f"{url} renvoie une page HTML et non l'archive (le dépôt SURF met parfois les fichiers "
                 "en attente de « staging »). Téléchargez l'archive à la main (voir README) "
                 f"et placez-la dans data/raw/{cible.name}."
             )
-        shutil.copyfileobj(rep, f, length=8 * 1024 * 1024)
+        with open(part, "wb") as f:
+            shutil.copyfileobj(rep, f, length=8 * 1024 * 1024)
     part.replace(cible)
 
 
@@ -77,7 +85,7 @@ def executer(sf: str) -> dict:
             d["raw"].mkdir(parents=True, exist_ok=True)
             archive = d["raw"] / cfg.nom_archive(sf)
             if not archive.exists():
-                _telecharger(f"{cfg.LDBC_BASE_URL.rstrip('/')}/{archive.name}", archive)
+                _telecharger(f"{cfg.LDBC_BASE_URL.rstrip('/')}/{archive.name}/content", archive)
             else:
                 log.info("Archive déjà présente : %s (pas de nouveau téléchargement)", archive)
             resultat["source"] = str(archive)
