@@ -1,0 +1,234 @@
+# INF 438 – Pipeline Airflow -> Neo4j / PostgreSQL sur LDBC SNB
+#
+# La partie Airflow suit le docker-compose.yaml officiel d'Airflow 3.4.1
+# (https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml) avec trois écarts,
+# tous pour économiser la mémoire d'un ordinateur portable :
+#   - LocalExecutor au lieu de CeleryExecutor (donc pas de redis, de worker ni de flower) ;
+#   - pas de triggerer (aucune tâche différée dans ce projet) ;
+#   - image étendue (airflow/Dockerfile) au lieu de _PIP_ADDITIONAL_REQUIREMENTS.
+# Toutes les versions sont fixées ici et rappelées dans le README.
+
+x-airflow-common:
+  &airflow-common
+  build: ./airflow
+  image: inf438-airflow:3.4.1
+  environment:
+    &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres-airflow/airflow
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: 'http://airflow-apiserver:8080/execution/'
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET}
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+    AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: '1'
+    # Connexion aux bases du projet (lues par le DAG et les scripts de mesure)
+    NEO4J_URI: bolt://neo4j:7687
+    NEO4J_USER: ${NEO4J_USER}
+    NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+    NEO4J_CONTAINER: inf438-neo4j
+    PG_HOST: postgres-ldbc
+    PG_PORT: '5432'
+    PG_USER: ${PG_USER}
+    PG_PASSWORD: ${PG_PASSWORD}
+    PG_DB: ${PG_DB}
+    PG_CONTAINER: inf438-postgres-ldbc
+    LDBC_BASE_URL: ${LDBC_BASE_URL}
+    DATA_DIR: /opt/airflow/data
+    RESULTATS_DIR: /opt/airflow/resultats
+    PROJET_DIR: /opt/airflow/projet
+    # Accès (filtré) à Docker : arrêt/redémarrage de Neo4j pour neo4j-admin import, docker stats
+    DOCKER_HOST: tcp://docker-proxy:2375
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./config:/opt/airflow/config
+    - ./plugins:/opt/airflow/plugins
+    - ./data:/opt/airflow/data
+    - ./resultats:/opt/airflow/resultats
+    - ./cypher:/opt/airflow/projet/cypher:ro
+    - ./sql:/opt/airflow/projet/sql:ro
+    - ./mesures:/opt/airflow/projet/mesures:ro
+    - ./data_test:/opt/airflow/projet/data_test:ro
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on:
+    &airflow-common-depends-on
+    postgres-airflow:
+      condition: service_healthy
+
+services:
+  # ---------------------------------------------------------------- bases du projet
+  neo4j:
+    image: neo4j:5.26.35-community
+    container_name: inf438-neo4j
+    ports:
+      - "7474:7474"   # Neo4j Browser
+      - "7687:7687"   # Bolt
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER}/${NEO4J_PASSWORD}
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_server_memory_heap_initial__size: ${NEO4J_HEAP:-2G}
+      NEO4J_server_memory_heap_max__size: ${NEO4J_HEAP:-2G}
+      NEO4J_server_memory_pagecache_size: ${NEO4J_PAGECACHE:-2G}
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*,gds.*
+      NEO4J_dbms_security_procedures_allowlist: apoc.*,gds.*
+      # LOAD CSV lit dans /import (= dossier ./data de l'hôte, en lecture seule)
+      NEO4J_server_directories_import: /import
+    volumes:
+      - neo4j-data:/data
+      - neo4j-plugins:/plugins
+      - ./data:/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  postgres-ldbc:
+    image: postgres:17.12
+    container_name: inf438-postgres-ldbc
+    command: ["postgres", "-c", "shared_buffers=${PG_SHARED_BUFFERS:-2GB}", "-c", "work_mem=64MB", "-c", "max_wal_size=4GB"]
+    shm_size: 1g
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DB}
+    ports:
+      - "5433:5432"   # 5433 sur l'hôte pour ne pas gêner un PostgreSQL local
+    volumes:
+      - postgres-ldbc-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+
+  neodash:
+    image: neo4jlabs/neodash:2.4.11
+    container_name: inf438-neodash
+    ports:
+      - "5005:5005"
+    depends_on:
+      - neo4j
+    restart: unless-stopped
+
+  # Proxy en lecture/écriture limitée sur le socket Docker : Airflow peut lister, arrêter,
+  # démarrer et créer des conteneurs (pour neo4j-admin import) et lire docker stats,
+  # sans recevoir le socket complet. Fonctionne pareil sous Linux, Windows et macOS.
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    container_name: inf438-docker-proxy
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1
+      POST: 1
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 1
+      DISABLE_IPV6: 1   # certaines machines n'ont pas d'IPv6 ; inutile ici
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- Airflow
+  postgres-airflow:
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-airflow-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/version"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/airflow/logs /opt/airflow/dags /opt/airflow/plugins /opt/airflow/config \
+                 /opt/airflow/data /opt/airflow/resultats
+        chown -R "${AIRFLOW_UID:-50000}:0" /opt/airflow/logs /opt/airflow/plugins /opt/airflow/config \
+                 /opt/airflow/data /opt/airflow/resultats
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD}
+    user: "0:0"
+
+  # Conteneur à usage ponctuel pour lancer les scripts de mesure :
+  #   docker compose run --rm airflow-cli python /opt/airflow/projet/mesures/mesurer.py --sf 0.1
+  airflow-cli:
+    <<: *airflow-common
+    profiles:
+      - outils
+    entrypoint: ""
+    command: ["bash"]
+    depends_on:
+      <<: *airflow-common-depends-on
+
+volumes:
+  neo4j-data:
+  neo4j-plugins:
+  postgres-ldbc-data:
+  postgres-airflow-db:

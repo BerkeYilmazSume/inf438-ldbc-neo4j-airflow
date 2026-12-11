@@ -1,0 +1,13 @@
+.env
+data/raw/
+data/extrait/
+data/valide/
+data/transforme/
+data/rejets/
+logs/
+config/
+plugins/
+__pycache__/
+*.pyc
+resultats/rapports/*.json
+!resultats/.gitkeep

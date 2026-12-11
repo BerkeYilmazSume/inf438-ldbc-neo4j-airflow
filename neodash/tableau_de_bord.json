@@ -1,0 +1,140 @@
+{
+  "uuid": "6d1f3c8e-3b0a-4a51-9a3e-438438438438",
+  "title": "INF 438 — Réseau social LDBC SNB",
+  "version": "2.4",
+  "settings": {
+    "pagenumber": 0,
+    "editable": true,
+    "fullscreenEnabled": false,
+    "parameters": {},
+    "theme": "light"
+  },
+  "pages": [
+    {
+      "title": "Réseau social",
+      "reports": [
+        {
+          "id": "rapport-1",
+          "title": "Choisir un utilisateur (id)",
+          "query": "MATCH (n:`Person`)\nWHERE toString(n.`id`) CONTAINS $input\nRETURN DISTINCT n.`id` as value, n.`id` as display ORDER BY size(toString(value)) ASC LIMIT 5",
+          "width": 6,
+          "height": 2,
+          "x": 0,
+          "y": 0,
+          "type": "select",
+          "selection": {},
+          "settings": {
+            "type": "Node Property",
+            "entityType": "Person",
+            "propertyType": "id",
+            "propertyTypeDisplay": "id",
+            "parameterName": "neodash_person_id",
+            "id": ""
+          },
+          "schema": []
+        },
+        {
+          "id": "rapport-2",
+          "title": "Effectifs du graphe",
+          "query": "MATCH (p:Person) WITH count(p) AS personnes\nMATCH ()-[k:KNOWS]->() WITH personnes, count(k) AS amities\nMATCH ()-[v:VISITED]->()\nRETURN personnes, amities, count(v) AS visites",
+          "width": 18,
+          "height": 2,
+          "x": 6,
+          "y": 0,
+          "type": "table",
+          "selection": {},
+          "settings": {},
+          "schema": []
+        },
+        {
+          "id": "rapport-3",
+          "title": "Réseau d'amis de l'utilisateur choisi",
+          "query": "// Réseau d'amis de l'utilisateur choisi (amis + amitiés entre ses amis)\nMATCH (p:Person {id: toInteger($neodash_person_id)})-[k:KNOWS]-(a:Person)\nOPTIONAL MATCH (a)-[k2:KNOWS]-(b:Person)-[:KNOWS]-(p)\nRETURN p, k, a, k2, b\nLIMIT 500",
+          "width": 12,
+          "height": 6,
+          "x": 0,
+          "y": 2,
+          "type": "graph",
+          "selection": {
+            "Person": "firstName"
+          },
+          "settings": {},
+          "schema": []
+        },
+        {
+          "id": "rapport-4",
+          "title": "Les 10 utilisateurs les plus influents (PageRank)",
+          "query": "// 10 utilisateurs les plus influents (PageRank calculé par la tâche algorithmes_gds)\nMATCH (p:Person) WHERE p.pagerank IS NOT NULL\nRETURN p.firstName + ' ' + p.lastName + ' (' + toString(p.id) + ')' AS utilisateur,\n       round(p.pagerank, 3) AS pagerank\nORDER BY pagerank DESC LIMIT 10",
+          "width": 12,
+          "height": 6,
+          "x": 12,
+          "y": 2,
+          "type": "bar",
+          "selection": {
+            "index": "utilisateur",
+            "value": "pagerank",
+            "key": "(none)"
+          },
+          "settings": {
+            "barValues": true
+          },
+          "schema": []
+        },
+        {
+          "id": "rapport-5",
+          "title": "Communautés (Louvain) : les 10 plus grandes",
+          "query": "// Taille des 10 plus grandes communautés (Louvain)\nMATCH (p:Person) WHERE p.communaute IS NOT NULL\nRETURN 'C' + toString(p.communaute) AS communaute, count(*) AS membres\nORDER BY membres DESC LIMIT 10",
+          "width": 12,
+          "height": 6,
+          "x": 0,
+          "y": 8,
+          "type": "bar",
+          "selection": {
+            "index": "communaute",
+            "value": "membres",
+            "key": "(none)"
+          },
+          "settings": {},
+          "schema": []
+        },
+        {
+          "id": "rapport-6",
+          "title": "Communautés : amitiés dans les 3 plus grandes",
+          "query": "// Les amitiés à l'intérieur des 3 plus grandes communautés\nMATCH (p:Person) WHERE p.communaute IS NOT NULL\nWITH p.communaute AS c, count(*) AS n ORDER BY n DESC LIMIT 3\nMATCH (a:Person {communaute: c})-[k:KNOWS]->(b:Person {communaute: c})\nRETURN a, k, b LIMIT 400",
+          "width": 12,
+          "height": 6,
+          "x": 12,
+          "y": 8,
+          "type": "graph",
+          "selection": {
+            "Person": "communaute"
+          },
+          "settings": {},
+          "schema": []
+        },
+        {
+          "id": "rapport-7",
+          "title": "Nombre de visites par pays (15 premiers)",
+          "query": "// Nombre de visites par pays (une visite = une relation VISITED personne -> pays)\nMATCH (c:Country)<-[v:VISITED]-(:Person)\nRETURN c.name AS pays, count(v) AS visites\nORDER BY visites DESC LIMIT 15",
+          "width": 24,
+          "height": 6,
+          "x": 0,
+          "y": 14,
+          "type": "bar",
+          "selection": {
+            "index": "pays",
+            "value": "visites",
+            "key": "(none)"
+          },
+          "settings": {},
+          "schema": []
+        }
+      ]
+    }
+  ],
+  "parameters": {},
+  "extensions": {
+    "active": true,
+    "activeReducers": []
+  }
+}
