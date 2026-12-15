@@ -13,6 +13,14 @@ from commun import cfg
 
 # Valeurs publiées par l'article pour Neo4j (Tableau 2 : temps moyen de chargement des nœuds, ms)
 ARTICLE_CHARGEMENT_NEO4J = {"0.1": 4168, "0.3": 4552, "1": 15029, "3": 16136, "10": 429412}
+# Valeurs Neo4j de l'article lues à l'œil sur les figures 7 (SF 0.1) et 9 (SF 1) : approximatives.
+# Seules les requêtes LDBC reproduites ont un équivalent ; les autres ne sont pas comparables.
+ARTICLE_REQUETES_NEO4J = {
+    "LDBC_IS1": ("≈ 10 500 (lecture approximative, fig. 7)", "≈ 12 500 (lecture approximative, fig. 9)"),
+    "LDBC_IS3": ("≈ 9 800 (lecture approximative, fig. 7)", "≈ 12 500 (lecture approximative, fig. 9)"),
+    "LDBC_IC1": ("≈ 300 (lecture approximative, fig. 7)", "illisible (< 2 500, fig. 9)"),
+    "LDBC_IC13": ("≈ 11 000 (lecture approximative, fig. 7)", "≈ 15 500 (lecture approximative, fig. 9)"),
+}
 
 # Palette catégorielle de référence (ordre fixe) et encres de texte
 BLEU, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
@@ -95,22 +103,25 @@ def ecrire_xlsx(req, charg):
     feuille(wb.create_sheet("Chargement (toutes tâches)"), ["horodatage", "run_id", "sf", "methode", "tache", "duree_ms"],
             [[l["horodatage"], l["run_id"], l["sf"], l["methode"], l["tache"], f(l["duree_ms"])] for l in tous])
 
-    # Comparaison avec l'article (affirmation 1)
+    # Comparaison avec l'article (affirmation 1). SF 3 est le bonus : colonnes remplies s'il a été mesuré.
+    A = ARTICLE_CHARGEMENT_NEO4J
+    rapport = lambda a, b: round(b / a, 2) if a and b else None
     nos = {(l["sf"], l["methode"]): f(l["duree_ms"]) for l in charg if l["tache"] == "load"}
     lignes_art = []
     for methode in ("bulk", "load_csv", "unwind"):
-        a01, a1 = nos.get(("0.1", methode)), nos.get(("1", methode))
-        lignes_art.append([f"Chargement Neo4j ({methode})", ARTICLE_CHARGEMENT_NEO4J["0.1"], ARTICLE_CHARGEMENT_NEO4J["1"],
-                           round(ARTICLE_CHARGEMENT_NEO4J["1"] / ARTICLE_CHARGEMENT_NEO4J["0.1"], 2), a01, a1,
-                           round(a1 / a01, 2) if a01 and a1 else None])
+        a01, a1, a3 = (nos.get((s_, methode)) for s_ in ("0.1", "1", "3"))
+        lignes_art.append([f"Chargement Neo4j ({methode})", A["0.1"], A["1"], A["3"], rapport(A["0.1"], A["1"]),
+                           rapport(A["0.1"], A["3"]), a01, a1, a3, rapport(a01, a1), rapport(a01, a3)])
     med = {(l["sf"], l["requete"]): f(l["mediane_ms"]) for l in req if l["systeme"] == "neo4j" and l["index"] == "avec"}
     for q in sorted({k[1] for k in med}):
-        a01, a1 = med.get(("0.1", q)), med.get(("1", q))
-        lignes_art.append([f"Requête {q} (médiane, avec index)", "à relever (fig. 7)", "à relever (fig. 9)", None,
-                           a01, a1, round(a1 / a01, 2) if a01 and a1 else None])
+        a01, a1, a3 = (med.get((s_, q)) for s_ in ("0.1", "1", "3"))
+        art01, art1 = ARTICLE_REQUETES_NEO4J.get(q, ("non comparable", "non comparable"))
+        lignes_art.append([f"Requête {q} (médiane, avec index)", art01, art1, None,
+                           None, None, a01, a1, a3, rapport(a01, a1), rapport(a01, a3)])
     feuille(wb.create_sheet("Comparaison article"),
-            ["Mesure", "Article SF 0.1 (ms)", "Article SF 1 (ms)", "Article ratio SF1/SF0.1",
-             "Nous SF 0.1 (ms)", "Nous SF 1 (ms)", "Nous ratio SF1/SF0.1"], lignes_art)
+            ["Mesure", "Article SF 0.1 (ms)", "Article SF 1 (ms)", "Article SF 3 (ms)", "Article ratio SF1/SF0.1",
+             "Article ratio SF3/SF0.1", "Nous SF 0.1 (ms)", "Nous SF 1 (ms)", "Nous SF 3 (ms)",
+             "Nous ratio SF1/SF0.1", "Nous ratio SF3/SF0.1"], lignes_art)
 
     sortie = cfg.RESULTATS_DIR / "tableau_mesures.xlsx"
     wb.save(sortie)

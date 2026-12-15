@@ -226,6 +226,10 @@ Relevé continu de `docker stats` pendant un chargement (dans un second terminal
 docker compose run --rm airflow-cli python /opt/airflow/projet/mesures/stats_docker.py --duree 900 --etiquette sf1_bulk
 ```
 
+Puis `mesures/resume_stats.py` résume chaque relevé (CPU moyen et maximal, mémoire maximale par conteneur)
+dans `resultats/stats_docker_resume.md` / `.csv`. Lancer un relevé par chargement et l'arrêter à la fin du DAG,
+sinon les relevés se chevauchent.
+
 Sorties dans `resultats/` :
 
 | Fichier | Contenu |
@@ -252,6 +256,18 @@ mesures → vérifications → DAG `load_csv` → DAG `unwind` → DAG `load_csv
 3. aucune relation VISITED sans message (`nbMessages ≥ 1`) ;
 4. chaque amitié KNOWS une seule fois (ni en double, ni dans les deux sens, ni en boucle) ;
 5. R1, R3, R4 et amis communs : résultat identique dans Neo4j et PostgreSQL.
+
+**Démonstration des rejets.** Les archives LDBC sont cohérentes : sur SF 0.1 et SF 1, `validate` ne rejette
+aucune ligne. `mesures/demo_rejets.py` copie le jeu de test dans un dossier temporaire, ajoute une ligne
+fautive par règle (identifiant nul ou en double, date illisible, naissance après l'inscription, ligne tronquée,
+personne située dans un pays, amitié orpheline, en boucle, en double dans l'autre sens ou sans date, message
+sans date, créateur ou lieu inconnu) et vérifie que chacune est rejetée avec le bon motif :
+
+```bash
+docker compose run --rm airflow-cli python /opt/airflow/projet/mesures/demo_rejets.py
+```
+
+Sortie : `resultats/demo_rejets.md` et les fichiers de rejets dans `resultats/demo_rejets/`.
 
 ## Tableau de bord NeoDash
 
