@@ -1,0 +1,151 @@
+{
+  "sf": "3",
+  "etapes": [
+    [],
+    [
+      {
+        "graphName": "amis",
+        "nodeCount": 24328,
+        "relationshipCount": 1130494
+      }
+    ],
+    [
+      {
+        "algorithme": "degre",
+        "nodePropertiesWritten": 24328
+      }
+    ],
+    [
+      {
+        "algorithme": "pagerank",
+        "nodePropertiesWritten": 24328,
+        "ranIterations": 20,
+        "didConverge": false
+      }
+    ],
+    [
+      {
+        "algorithme": "louvain",
+        "communityCount": 1497,
+        "modularity": 0.42384920755756067
+      }
+    ],
+    [
+      {
+        "algorithme": "wcc",
+        "componentCount": 1487
+      }
+    ],
+    [
+      {
+        "graphName": "amis"
+      }
+    ]
+  ],
+  "version_gds": "2.13.16",
+  "total_ms": 2538.7,
+  "top_influents": [
+    {
+      "id": 28587302342858,
+      "nom": "Don Pham",
+      "pagerank": 26.702,
+      "degre": 1174.0
+    },
+    {
+      "id": 15393162813639,
+      "nom": "Asim Ali",
+      "pagerank": 25.867,
+      "degre": 1167.0
+    },
+    {
+      "id": 15393162799074,
+      "nom": "Yang Li",
+      "pagerank": 25.856,
+      "degre": 1190.0
+    },
+    {
+      "id": 19791209302403,
+      "nom": "Bibit Balawan",
+      "pagerank": 25.028,
+      "degre": 1175.0
+    },
+    {
+      "id": 26388279074356,
+      "nom": "Avraham Alhouthi",
+      "pagerank": 24.762,
+      "degre": 1163.0
+    },
+    {
+      "id": 30786325599435,
+      "nom": "Arjun Singh",
+      "pagerank": 24.706,
+      "degre": 1120.0
+    },
+    {
+      "id": 2199023275019,
+      "nom": "Gabriel Tanase",
+      "pagerank": 24.426,
+      "degre": 1079.0
+    },
+    {
+      "id": 21990232560132,
+      "nom": "Carlos Rodriguez",
+      "pagerank": 24.356,
+      "degre": 1142.0
+    },
+    {
+      "id": 22140,
+      "nom": "Aamir Nair",
+      "pagerank": 24.277,
+      "degre": 1061.0
+    },
+    {
+      "id": 26388279070362,
+      "nom": "Francisco Gonzalez",
+      "pagerank": 23.98,
+      "degre": 1054.0
+    }
+  ],
+  "communautes": [
+    {
+      "communaute": 14908,
+      "taille": 3572
+    },
+    {
+      "communaute": 13398,
+      "taille": 3057
+    },
+    {
+      "communaute": 5837,
+      "taille": 2887
+    },
+    {
+      "communaute": 10569,
+      "taille": 2649
+    },
+    {
+      "communaute": 10239,
+      "taille": 2614
+    },
+    {
+      "communaute": 3942,
+      "taille": 2406
+    },
+    {
+      "communaute": 5586,
+      "taille": 1808
+    },
+    {
+      "communaute": 23460,
+      "taille": 1738
+    },
+    {
+      "communaute": 8720,
+      "taille": 833
+    },
+    {
+      "communaute": 3904,
+      "taille": 746
+    }
+  ]
+}

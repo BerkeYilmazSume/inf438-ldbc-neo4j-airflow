@@ -1,0 +1,62 @@
+[
+ {
+  "tranche1": "22-25",
+  "tranche2": "22-25",
+  "nbAmities": 20243,
+  "memeTranche": true
+ },
+ {
+  "tranche1": "22-25",
+  "tranche2": "26-27",
+  "nbAmities": 23097,
+  "memeTranche": false
+ },
+ {
+  "tranche1": "22-25",
+  "tranche2": "28-30",
+  "nbAmities": 36494,
+  "memeTranche": false
+ },
+ {
+  "tranche1": "22-25",
+  "tranche2": "31-32",
+  "nbAmities": 20936,
+  "memeTranche": false
+ },
+ {
+  "tranche1": "26-27",
+  "tranche2": "26-27",
+  "nbAmities": 6541,
+  "memeTranche": true
+ },
+ {
+  "tranche1": "26-27",
+  "tranche2": "28-30",
+  "nbAmities": 20625,
+  "memeTranche": false
+ },
+ {
+  "tranche1": "26-27",
+  "tranche2": "31-32",
+  "nbAmities": 11742,
+  "memeTranche": false
+ },
+ {
+  "tranche1": "28-30",
+  "tranche2": "28-30",
+  "nbAmities": 16729,
+  "memeTranche": true
+ },
+ {
+  "tranche1": "28-30",
+  "tranche2": "31-32",
+  "nbAmities": 18838,
+  "memeTranche": false
+ },
+ {
+  "tranche1": "31-32",
+  "tranche2": "31-32",
+  "nbAmities": 5378,
+  "memeTranche": true
+ }
+]

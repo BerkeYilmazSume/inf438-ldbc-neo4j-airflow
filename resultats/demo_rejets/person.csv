@@ -1,0 +1,6 @@
+id|firstName|lastName|gender|birthday|creationDate|locationIP|browserUsed|language|email|motif_rejet
+|Ada|Nulle|female|558921600000|1284620040602|1.1.1.1|Chrome|en|a@b.c|valeur_nulle_id
+8796093022220|Jose|Bis|female|558921600000|1284620040602|1.1.1.1|Chrome|en|a@b.c|id_en_double
+900000000001|Date|Fausse|male|pas-une-date|1284620040602|1.1.1.1|Chrome|en|a@b.c|date_naissance_invalide
+900000000002|Futur|Ne|male|1735689600000|1284620040602|1.1.1.1|Chrome|en|a@b.c|naissance_apres_inscription
+900000000003|Trop|Court|male|nombre_de_colonnes_4

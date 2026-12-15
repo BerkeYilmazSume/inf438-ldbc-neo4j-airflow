@@ -1,0 +1,151 @@
+{
+  "sf": "0.1",
+  "etapes": [
+    [],
+    [
+      {
+        "graphName": "amis",
+        "nodeCount": 1528,
+        "relationshipCount": 28146
+      }
+    ],
+    [
+      {
+        "algorithme": "degre",
+        "nodePropertiesWritten": 1528
+      }
+    ],
+    [
+      {
+        "algorithme": "pagerank",
+        "nodePropertiesWritten": 1528,
+        "ranIterations": 20,
+        "didConverge": false
+      }
+    ],
+    [
+      {
+        "algorithme": "louvain",
+        "communityCount": 179,
+        "modularity": 0.3399715153793831
+      }
+    ],
+    [
+      {
+        "algorithme": "wcc",
+        "componentCount": 172
+      }
+    ],
+    [
+      {
+        "graphName": "amis"
+      }
+    ]
+  ],
+  "version_gds": "2.13.16",
+  "total_ms": 1205.7,
+  "top_influents": [
+    {
+      "id": 26388279067534,
+      "nom": "Emperor of Brazil Dom Pedro II",
+      "pagerank": 17.112,
+      "degre": 340.0
+    },
+    {
+      "id": 32985348834375,
+      "nom": "Alfred Hoffmann",
+      "pagerank": 15.873,
+      "degre": 338.0
+    },
+    {
+      "id": 2199023256816,
+      "nom": "K. Bose",
+      "pagerank": 12.689,
+      "degre": 269.0
+    },
+    {
+      "id": 24189255811566,
+      "nom": "The Kunda",
+      "pagerank": 12.545,
+      "degre": 256.0
+    },
+    {
+      "id": 6597069767242,
+      "nom": "Salim Ahmed Binalshibh",
+      "pagerank": 9.999,
+      "degre": 230.0
+    },
+    {
+      "id": 30786325578932,
+      "nom": "Alexander Hleb",
+      "pagerank": 9.364,
+      "degre": 211.0
+    },
+    {
+      "id": 24189255811663,
+      "nom": "Chris Hall",
+      "pagerank": 8.7,
+      "degre": 189.0
+    },
+    {
+      "id": 28587302322537,
+      "nom": "Anh Nguyen",
+      "pagerank": 6.33,
+      "degre": 149.0
+    },
+    {
+      "id": 1564,
+      "nom": "Emperor of Brazil Silva",
+      "pagerank": 5.052,
+      "degre": 109.0
+    },
+    {
+      "id": 30786325578585,
+      "nom": "Ayesha Butt",
+      "pagerank": 4.78,
+      "degre": 109.0
+    }
+  ],
+  "communautes": [
+    {
+      "communaute": 1150,
+      "taille": 272
+    },
+    {
+      "communaute": 878,
+      "taille": 224
+    },
+    {
+      "communaute": 1435,
+      "taille": 217
+    },
+    {
+      "communaute": 1466,
+      "taille": 204
+    },
+    {
+      "communaute": 1077,
+      "taille": 183
+    },
+    {
+      "communaute": 983,
+      "taille": 150
+    },
+    {
+      "communaute": 119,
+      "taille": 59
+    },
+    {
+      "communaute": 1483,
+      "taille": 48
+    },
+    {
+      "communaute": 0,
+      "taille": 1
+    },
+    {
+      "communaute": 22,
+      "taille": 1
+    }
+  ]
+}

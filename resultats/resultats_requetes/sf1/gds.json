@@ -1,0 +1,151 @@
+{
+  "sf": "1",
+  "etapes": [
+    [],
+    [
+      {
+        "graphName": "amis",
+        "nodeCount": 9892,
+        "relationshipCount": 361246
+      }
+    ],
+    [
+      {
+        "algorithme": "degre",
+        "nodePropertiesWritten": 9892
+      }
+    ],
+    [
+      {
+        "algorithme": "pagerank",
+        "nodePropertiesWritten": 9892,
+        "ranIterations": 20,
+        "didConverge": false
+      }
+    ],
+    [
+      {
+        "algorithme": "louvain",
+        "communityCount": 737,
+        "modularity": 0.3911545775742778
+      }
+    ],
+    [
+      {
+        "algorithme": "wcc",
+        "componentCount": 730
+      }
+    ],
+    [
+      {
+        "graphName": "amis"
+      }
+    ]
+  ],
+  "version_gds": "2.13.16",
+  "total_ms": 2354.3,
+  "top_influents": [
+    {
+      "id": 2199023262543,
+      "nom": "Samir Al-Fayez",
+      "pagerank": 23.956,
+      "degre": 920.0
+    },
+    {
+      "id": 6597069777240,
+      "nom": "Fritz Muller",
+      "pagerank": 23.047,
+      "degre": 834.0
+    },
+    {
+      "id": 17592186053137,
+      "nom": "Ahmad Rafiq Akbar",
+      "pagerank": 22.783,
+      "degre": 882.0
+    },
+    {
+      "id": 4398046513018,
+      "nom": "Deepak Kumar",
+      "pagerank": 22.744,
+      "degre": 836.0
+    },
+    {
+      "id": 30786325585162,
+      "nom": "John Singh",
+      "pagerank": 22.615,
+      "degre": 832.0
+    },
+    {
+      "id": 2199023259756,
+      "nom": "Sam Carter",
+      "pagerank": 22.082,
+      "degre": 802.0
+    },
+    {
+      "id": 24189255819727,
+      "nom": "Abhishek Sen",
+      "pagerank": 21.503,
+      "degre": 828.0
+    },
+    {
+      "id": 19791209302403,
+      "nom": "Bibit Balawan",
+      "pagerank": 19.85,
+      "degre": 756.0
+    },
+    {
+      "id": 8796093029267,
+      "nom": "John Khan",
+      "pagerank": 19.758,
+      "degre": 750.0
+    },
+    {
+      "id": 4139,
+      "nom": "Baruch Dego",
+      "pagerank": 19.708,
+      "degre": 717.0
+    }
+  ],
+  "communautes": [
+    {
+      "communaute": 2746,
+      "taille": 1581
+    },
+    {
+      "communaute": 6130,
+      "taille": 1388
+    },
+    {
+      "communaute": 9394,
+      "taille": 1308
+    },
+    {
+      "communaute": 1670,
+      "taille": 1300
+    },
+    {
+      "communaute": 9223,
+      "taille": 1298
+    },
+    {
+      "communaute": 6139,
+      "taille": 943
+    },
+    {
+      "communaute": 1965,
+      "taille": 828
+    },
+    {
+      "communaute": 690,
+      "taille": 517
+    },
+    {
+      "communaute": 0,
+      "taille": 1
+    },
+    {
+      "communaute": 22,
+      "taille": 1
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "friendId": 2199023256816,
+  "friendLastName": "Bose",
+  "distanceFromPerson": 1,
+  "friendBirthday": "1981-04-13",
+  "friendCreationDate": "2010-04-27T04:53:03.650000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Safari",
+  "friendLocationIp": "61.17.197.42",
+  "friendEmails": [
+   "K.2199023256816@gmail.com"
+  ],
+  "friendLanguages": [
+   "ur",
+   "kn",
+   "en"
+  ],
+  "friendCityName": "Pondicherry"
+ },
+ {
+  "friendId": 15393162789529,
+  "friendLastName": "Khan",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1989-10-06",
+  "friendCreationDate": "2011-04-30T04:09:53.475000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "49.47.10.32",
+  "friendEmails": [
+   "K.15393162789529@gmail.com",
+   "K.15393162789529@gmx.com",
+   "K.15393162789529@yahoo.com"
+  ],
+  "friendLanguages": [
+   "as",
+   "te",
+   "en"
+  ],
+  "friendCityName": "Orissa"
+ },
+ {
+  "friendId": 15393162790462,
+  "friendLastName": "Khan",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1987-10-07",
+  "friendCreationDate": "2011-04-05T00:29:44.641000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Firefox",
+  "friendLocationIp": "14.99.65.101",
+  "friendEmails": [
+   "K.15393162790462@gmail.com",
+   "K.15393162790462@gmx.com",
+   "K.15393162790462@yahoo.com"
+  ],
+  "friendLanguages": [
+   "bn",
+   "en"
+  ],
+  "friendCityName": "Sangrur"
+ },
+ {
+  "friendId": 13194139533648,
+  "friendLastName": "Kumar",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1982-10-21",
+  "friendCreationDate": "2011-02-21T23:09:46.353000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "49.248.64.177",
+  "friendEmails": [
+   "K.13194139533648@gmail.com",
+   "K.13194139533648@gmx.com",
+   "K.13194139533648@yahoo.com"
+  ],
+  "friendLanguages": [
+   "te",
+   "en"
+  ],
+  "friendCityName": "Balasore"
+ },
+ {
+  "friendId": 21990232556018,
+  "friendLastName": "Kumar",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1987-10-26",
+  "friendCreationDate": "2011-09-28T11:02:11.273000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "1.187.82.0",
+  "friendEmails": [
+   "K.21990232556018@gmail.com"
+  ],
+  "friendLanguages": [
+   "or",
+   "bn",
+   "en"
+  ],
+  "friendCityName": "Delhi"
+ },
+ {
+  "friendId": 15393162790476,
+  "friendLastName": "Rao",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1982-12-28",
+  "friendCreationDate": "2011-04-10T23:08:37.844000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "103.1.114.133",
+  "friendEmails": [
+   "K.15393162790476@gmail.com"
+  ],
+  "friendLanguages": [
+   "gu",
+   "ur",
+   "en"
+  ],
+  "friendCityName": "Vallabh_Vidhyanagar"
+ },
+ {
+  "friendId": 13194139534332,
+  "friendLastName": "Sharma",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1987-07-01",
+  "friendCreationDate": "2011-01-14T12:31:28.415000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "61.12.13.149",
+  "friendEmails": [
+   "K.13194139534332@anjungcafe.com",
+   "K.13194139534332@gmx.com",
+   "K.13194139534332@yahoo.com"
+  ],
+  "friendLanguages": [
+   "ur",
+   "te",
+   "en"
+  ],
+  "friendCityName": "Jamshedpur"
+ },
+ {
+  "friendId": 26388279066928,
+  "friendLastName": "Singh",
+  "distanceFromPerson": 2,
+  "friendBirthday": "1981-10-26",
+  "friendCreationDate": "2012-01-14T19:05:15.027000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "49.236.40.147",
+  "friendEmails": [
+   "K.26388279066928@gmail.com",
+   "K.26388279066928@hotmail.com",
+   "K.26388279066928@yahoo.com"
+  ],
+  "friendLanguages": [
+   "or",
+   "ta",
+   "en"
+  ],
+  "friendCityName": "Manipal"
+ },
+ {
+  "friendId": 32985348834004,
+  "friendLastName": "Khan",
+  "distanceFromPerson": 3,
+  "friendBirthday": "1988-02-06",
+  "friendCreationDate": "2012-08-28T00:11:14.366000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Chrome",
+  "friendLocationIp": "27.34.241.235",
+  "friendEmails": [
+   "K.32985348834004@gmail.com",
+   "K.32985348834004@gmx.com",
+   "K.32985348834004@yahoo.com"
+  ],
+  "friendLanguages": [
+   "te",
+   "ta",
+   "en"
+  ],
+  "friendCityName": "Bhilai"
+ },
+ {
+  "friendId": 94,
+  "friendLastName": "Sen",
+  "distanceFromPerson": 3,
+  "friendBirthday": "1980-08-16",
+  "friendCreationDate": "2010-01-06T18:34:13.740000000+00:00",
+  "friendGender": "female",
+  "friendBrowserUsed": "Firefox",
+  "friendLocationIp": "61.247.235.24",
+  "friendEmails": [
+   "K.94@gmail.com"
+  ],
+  "friendLanguages": [
+   "ta",
+   "hi",
+   "en"
+  ],
+  "friendCityName": "Nagpur"
+ }
+]

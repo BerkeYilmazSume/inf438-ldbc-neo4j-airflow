@@ -1,0 +1,51 @@
+id,firstName,lastName,gender,birthday,creationDate,locationIP,browserUsed,languages,emails,age,trancheAge,trancheAgeAdaptee,cityId
+65,Marc,Ravalomanana,female,1989-06-15,2010-02-26T23:17:18.465Z,41.204.119.20,Firefox,fr;mg;en,Marc65@gmail.com;Marc65@gmx.com;Marc65@yahoo.com,23,18-24,22-25,1203
+94,K.,Sen,female,1980-08-16,2010-01-06T18:34:13.740Z,61.247.235.24,Firefox,ta;hi;en,K.94@gmail.com,32,25-34,31-32,135
+96,Anson,Chen,female,1981-12-25,2010-01-17T12:10:27.592Z,1.83.28.23,Chrome,zh;en,Anson96@gmail.com;Anson96@hotmail.com,30,25-34,28-30,405
+102,Philibert,Roindefo,female,1987-05-09,2010-02-19T09:16:53.438Z,41.204.102.171,Safari,mg;en,Philibert102@gmail.com;Philibert102@gmx.com,25,25-34,22-25,1205
+143,Maria,Alkaios,female,1983-01-06,2010-01-06T07:19:10.130Z,62.217.119.183,Firefox,fr;en,Maria143@gmail.com,29,25-34,28-30,1142
+150,Alfonso,Alvarez,female,1983-01-01,2010-01-11T08:53:31.882Z,148.240.94.143,Firefox,es;en,Alfonso150@yahoo.com,29,25-34,28-30,745
+238,Burak,Koksal,male,1982-10-22,2010-01-07T11:20:01.390Z,90.158.225.77,Firefox,tr;ku;en,Burak238@gmail.com;Burak238@gmx.com;Burak238@rbcmail.ru;Burak238@zoho.com,29,25-34,28-30,1410
+250,Rahul,Kumar,female,1983-10-08,2010-01-27T18:55:27.300Z,59.164.26.244,Internet Explorer,ml;as;en,Rahul250@yahoo.com,28,25-34,28-30,273
+267,Aburizal,Mohede,female,1985-11-02,2010-01-18T20:18:39.220Z,112.78.99.172,Firefox,jv;en,Aburizal267@gmx.com,26,25-34,26-27,639
+290,Ayesha,Baloch,male,1985-06-24,2010-01-06T08:25:18.542Z,202.61.52.58,Internet Explorer,ur;sd;en,Ayesha290@gmail.com,27,25-34,26-27,755
+296,Zaenal,Gallagher,male,1987-10-30,2010-02-20T14:50:14.720Z,111.68.113.46,Firefox,en,Zaenal296@gmail.com;Zaenal296@yahoo.com,24,18-24,22-25,643
+318,Claude,Radafison,female,1989-04-17,2010-01-30T23:52:35.473Z,41.188.54.178,Internet Explorer,mg;en,Claude318@gmail.com;Claude318@hotmail.com;Claude318@yahoo.com,23,18-24,22-25,1204
+344,Leonid,Makarova,male,1981-12-15,2010-01-28T08:59:00.047Z,31.171.192.220,Safari,ru;en,Leonid344@gmail.com;Leonid344@gmx.com;Leonid344@yahoo.com,30,25-34,28-30,867
+345,David,Herzigová,male,1985-03-17,2010-02-27T10:35:06.063Z,31.222.0.232,Internet Explorer,sk;en,David345@gmail.com;David345@zoho.com,27,25-34,26-27,1082
+367,Arjun,Reddy,female,1980-11-11,2010-01-23T06:08:11.113Z,103.1.112.155,Firefox,or;ml;en,Arjun367@gmail.com;Arjun367@gmx.com;Arjun367@hotmail.com;Arjun367@yahoo.com,31,25-34,31-32,180
+378,Wilhelm,Muller,male,1985-02-18,2010-01-17T21:30:24.103Z,31.24.101.218,Firefox,de;en,Wilhelm378@gmail.com;Wilhelm378@gmx.com,27,25-34,26-27,608
+407,Gregorio,Manalo,male,1982-10-28,2010-01-17T12:49:53.860Z,27.126.153.181,Chrome,en,Gregorio407@ibra.cc,29,25-34,28-30,798
+443,Ousmane,Faye,male,1986-01-02,2010-02-21T12:43:33.240Z,196.1.93.88,Internet Explorer,fr;en,Ousmane443@gmx.com,26,25-34,26-27,1322
+454,Fritz,Richter,female,1984-11-15,2010-02-08T11:41:44.946Z,31.170.104.16,Firefox,de;en,Fritz454@gmail.com,27,25-34,26-27,596
+459,Jharana Bajracharya Rashid,Shrestha,female,1985-12-24,2010-01-04T19:49:07.430Z,27.50.9.57,Opera,ne;en,Jharana.Bajracharya.Rashid459@yahoo.com;Jharana.Bajracharya.Rashid459@zoho.com,26,25-34,26-27,1239
+465,Lin,Zhu,male,1980-05-30,2010-01-21T12:17:35.436Z,27.54.192.196,Firefox,zh;en,Lin465@gmail.com,32,25-34,31-32,346
+471,Zoran,Aralica,female,1989-11-03,2010-01-19T01:39:41.292Z,195.29.129.109,Firefox,hr;cs;en,Zoran471@gmail.com;Zoran471@gmx.com;Zoran471@yahoo.com,22,18-24,22-25,515
+512,Lin,Wang,male,1981-12-12,2010-01-28T12:01:09.890Z,1.1.23.39,Internet Explorer,zh;en,Lin512@gmail.com;Lin512@yahoo.com;Lin512@zoho.com,30,25-34,28-30,478
+555,Chen,Yang,female,1981-11-08,2010-01-08T06:41:35.473Z,1.4.5.106,Firefox,zh;en,Chen555@gmail.com;Chen555@gmx.com;Chen555@yahoo.com,30,25-34,28-30,425
+583,Bingbing,Zhang,female,1986-02-27,2010-01-24T02:12:41.525Z,1.0.53.226,Firefox,zh;en,Bingbing583@gmail.com;Bingbing583@gmx.com,26,25-34,26-27,482
+609,Shweta,Sharma,male,1987-05-27,2010-02-08T22:03:05.330Z,27.255.209.56,Chrome,as;ta;en,Shweta609@gmail.com;Shweta609@gmx.com,25,25-34,22-25,255
+619,Hans,Richter,male,1982-01-07,2010-01-22T20:55:03.638Z,31.7.187.52,Internet Explorer,de;en,Hans619@gmx.com;Hans619@zoho.com,30,25-34,28-30,595
+668,Nicolas,Foucault,female,1985-05-28,2010-01-08T00:37:26.509Z,46.21.127.191,Chrome,fr;en,Nicolas668@gmail.com,27,25-34,26-27,1132
+683,Marcelo,Oliveira,male,1985-11-01,2010-01-16T08:35:18.333Z,192.111.229.219,Chrome,pt;en,Marcelo683@gmail.com;Marcelo683@yahoo.com,26,25-34,26-27,576
+687,Deepak,Singh,male,1989-12-27,2010-01-13T09:37:40.244Z,27.107.98.9,Firefox,or;en,Deepak687@yahoo.com,22,18-24,22-25,252
+702,Alfonso,Rodriguez,female,1985-02-05,2010-01-19T14:47:44.166Z,187.161.5.28,Firefox,es;en,Alfonso702@gmail.com;Alfonso702@gmx.com;Alfonso702@yahoo.com,27,25-34,26-27,751
+709,Cesar,Sotto,male,1989-04-10,2010-01-16T20:12:30.939Z,112.207.200.181,Chrome,en;tl,Cesar709@gmail.com;Cesar709@gmx.com;Cesar709@hotmail.com;Cesar709@zoho.com,23,18-24,22-25,795
+768,Abraham,Townsend,male,1987-05-05,2010-01-07T20:58:23.771Z,203.81.167.188,Internet Explorer,my;en,Abraham768@gmail.com;Abraham768@gmx.com;Abraham768@hotmail.com;Abraham768@yahoo.com,25,25-34,22-25,1011
+772,Ashley,Coetzee,male,1982-10-24,2010-02-04T13:58:27.400Z,41.206.163.241,Firefox,en,Ashley772@gmail.com;Ashley772@yahoo.com,29,25-34,28-30,1332
+788,Howard,Ha,male,1988-11-08,2010-01-15T10:39:24.246Z,183.90.167.75,Safari,vi;zh;en,Howard788@gmx.com;Howard788@yahoo.com,23,18-24,22-25,923
+870,Dionysis,Karvelas,male,1987-05-23,2010-02-22T00:14:54.745Z,91.216.206.97,Firefox,en,Dionysis870@gmail.com;Dionysis870@gmx.com;Dionysis870@list.ru;Dionysis870@yahoo.com,25,25-34,22-25,1142
+893,Ning,Wang,female,1985-10-30,2010-02-11T11:29:34.131Z,1.51.52.228,Internet Explorer,zh;en,Ning893@gmail.com;Ning893@gmx.com;Ning893@yahoo.com,26,25-34,26-27,487
+932,Carlos,Souza,female,1983-03-21,2010-01-19T21:07:10.177Z,192.153.120.210,Chrome,pt;en,Carlos932@yahoo.com,29,25-34,28-30,590
+933,Mahinda,Perera,male,1989-12-03,2010-02-14T15:32:10.447Z,119.235.7.103,Firefox,si;en,Mahinda933@boarderzone.com;Mahinda933@hotmail.com;Mahinda933@yahoo.com;Mahinda933@zoho.com,22,18-24,22-25,1353
+939,Alejandro,Sumac,female,1989-04-27,2010-02-19T09:36:20.940Z,190.113.215.24,Chrome,ay;qu;en,Alejandro939@gmail.com;Alejandro939@gmx.com,23,18-24,22-25,1267
+941,Aryo,Tobing,female,1980-12-18,2010-02-16T21:41:06.249Z,49.0.0.124,Firefox,en;nl,Aryo941@gmail.com;Aryo941@yahoo.com,31,25-34,31-32,659
+959,Seung-Hoon,Kim,male,1985-06-06,2010-02-05T00:30:46.412Z,27.115.162.225,Firefox,ko;en,Seung-Hoon959@yahoo.com,27,25-34,26-27,1334
+974,Heinz,Frank,male,1988-10-03,2010-01-01T04:00:39.731Z,46.22.43.77,Firefox,de;en,Heinz974@farts.com;Heinz974@gmx.com,23,18-24,22-25,621
+976,A.,Khan,female,1987-09-10,2010-02-03T22:54:00.441Z,27.123.96.50,Firefox,ur;ta;en,A.976@yanbo.cc,25,25-34,22-25,305
+985,A.,Reddy,female,1988-04-04,2010-02-20T02:51:18.593Z,61.0.119.29,Firefox,ta;te;en,A.985@gmail.com;A.985@yahoo.com,24,18-24,22-25,248
+987,Ali,Diori,male,1983-08-31,2010-01-21T15:34:48.534Z,41.138.47.146,Chrome,fr;en,Ali987@gmail.com;Ali987@hotmail.com;Ali987@yahoo.com,29,25-34,28-30,1266
+998,Carlos,Abarca,male,1984-03-22,2010-02-06T22:05:02.411Z,186.36.33.16,Firefox,es;de;en,Carlos998@gmail.com,28,25-34,28-30,1051
+1050,Rafael,Magomaev,female,1983-11-11,2010-01-06T23:09:42.096Z,88.151.199.140,Firefox,az;hy;en,Rafael1050@gmail.com,28,25-34,28-30,510
+1077,Alfred,Dijkstra,male,1982-06-17,2010-01-18T15:54:02.819Z,46.145.120.240,Chrome,nl;en,Alfred1077@gmail.com;Alfred1077@gmx.com;Alfred1077@zoho.com,30,25-34,28-30,1256
+1079,Faisal,Qureshi,male,1983-04-30,2010-01-17T13:09:16.628Z,117.18.247.146,Chrome,en;ur,Faisal1079@hotmail.com,29,25-34,28-30,775

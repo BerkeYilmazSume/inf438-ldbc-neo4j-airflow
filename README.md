@@ -24,13 +24,13 @@ En suivant ce README, tout le pipeline se reconstruit sans intervention manuelle
 
 ## Versions
 
-Toutes les versions sont fixées dans `docker-compose.yml`, `airflow/Dockerfile` et `airflow/requirements.txt`.
+Toutes les versions sont fixées dans `docker-compose.yml`, `airflow/Dockerfile` et `airflow/requirements.txt`, sauf APOC et GDS : l'image Neo4j choisit la version compatible au premier démarrage (`NEO4J_PLUGINS`) ; les versions relevées lors de nos mesures sont dans le tableau ci-dessous.
 
 | Composant | Version | Image / paquet |
 |---|---|---|
 | Apache Airflow | 3.4.1 (Python 3.12), LocalExecutor | `apache/airflow:3.4.1-python3.12` étendue (`airflow/Dockerfile`) |
 | Neo4j | 5.26.35 Community (dernière LTS de la série 5) | `neo4j:5.26.35-community` |
-| APOC / Graph Data Science | version compatible choisie par l'image (`NEO4J_PLUGINS`) | téléchargés au premier démarrage |
+| APOC / Graph Data Science | APOC 5.26.35 et GDS 2.13.16 lors de nos mesures (version compatible choisie par l'image via `NEO4J_PLUGINS`, non figée) | téléchargés au premier démarrage ; vérifier avec `RETURN apoc.version(), gds.version()` |
 | PostgreSQL (base de comparaison) | 17.12 | `postgres:17.12` |
 | PostgreSQL (base interne d'Airflow) | 17.12 | `postgres:17.12` |
 | NeoDash | 2.4.11 | `neo4jlabs/neodash:2.4.11` |
@@ -73,8 +73,8 @@ Prérequis : Docker Desktop (Windows / macOS) ou Docker Engine + Compose v2 (Lin
 (32 Go conseillés pour SF 3), environ 15 Go de disque libre, accès Internet au premier démarrage.
 
 ```bash
-git clone <ce dépôt> && cd <dossier>
-cp .env.example .env          # puis remplacez TOUS les mots de passe « changez-moi »
+git clone https://github.com/BerkeYilmazSume/inf438-ldbc-neo4j-airflow.git && cd inf438-ldbc-neo4j-airflow
+cp .env.example .env          # puis remplacez TOUS les mots de passe « changez-moi » (dont AIRFLOW_DB_PASSWORD, obligatoire)
 # Linux uniquement : mettez AIRFLOW_UID=$(id -u) dans .env
 docker compose build          # image Airflow avec le pilote neo4j
 docker compose up -d          # ~2 min au premier lancement (téléchargement d'APOC et GDS)
