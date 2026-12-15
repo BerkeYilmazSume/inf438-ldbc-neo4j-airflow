@@ -272,8 +272,11 @@ Sortie : `resultats/demo_rejets.md` et les fichiers de rejets dans `resultats/de
 ## Tableau de bord NeoDash
 
 1. Lancer le DAG avec `algorithmes_gds = true` (PageRank et Louvain sont nécessaires).
-2. Ouvrir http://localhost:5005, se connecter à `bolt://localhost:7687`.
-3. *Load dashboard* → coller le contenu de `neodash/tableau_de_bord.json`.
+2. Ouvrir http://localhost:5005, *New Dashboard*, choisir le protocole **`bolt`** (le protocole proposé par
+   défaut, `neo4j://`, échoue avec « Could not perform discovery » sur un serveur seul), hôte `localhost`,
+   port `7687`, identifiants Neo4j du `.env`.
+3. Menu latéral (icône en bas à gauche) → *+* → *Import* → coller le contenu de `neodash/tableau_de_bord.json` → *Import*.
+4. Dans « Choisir un utilisateur », taper un identifiant (par exemple `personX` de `data/transforme/sfX/params.json`).
 
 Le tableau montre le réseau d'amis d'un utilisateur choisi, les 10 utilisateurs les plus influents
 (PageRank), les communautés (Louvain) et le nombre de visites par pays.
