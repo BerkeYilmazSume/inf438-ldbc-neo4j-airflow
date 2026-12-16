@@ -39,6 +39,7 @@ x-airflow-common:
     DATA_DIR: /opt/airflow/data
     RESULTATS_DIR: /opt/airflow/resultats
     PROJET_DIR: /opt/airflow/projet
+    MPLCONFIGDIR: /tmp/matplotlib   # cache de matplotlib (exporter.py) : le HOME de l'utilisateur n'est pas inscriptible
     # Accès (filtré) à Docker : arrêt/redémarrage de Neo4j pour neo4j-admin import, docker stats
     DOCKER_HOST: tcp://docker-proxy:2375
   volumes:

@@ -50,7 +50,11 @@ def executer(sf: str, methode: str, run_id: str, sorties: dict) -> dict:
     ]
     base.with_name(base.name + ".md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
-    # Une ligne par tâche dans le fichier cumulatif des temps de chargement
+    # Une ligne par tâche dans le fichier cumulatif des temps de chargement. Un rechargement sans
+    # réinitialisation (démonstration d'idempotence) n'est pas un chargement complet : il est noté à part
+    # pour ne pas remplacer la mesure du chargement complet dans le tableau et la comparaison avec l'article.
+    if methode != "bulk" and not (sorties.get("load") or {}).get("reinitialiser", True):
+        methode = f"{methode}_sans_reinit"
     cumul = cfg.RESULTATS_DIR / "temps_chargement.csv"
     nouveau = not cumul.exists()
     with open(cumul, "a", newline="", encoding="utf-8") as f:
